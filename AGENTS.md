@@ -19,7 +19,7 @@ make install-all    # all deps including dev
 Linting and type checking (what CI runs):
 
 ```bash
-make ci-check       # mypy + ruff lint + ruff format (check mode)
+make ci-check       # ty + ruff lint + ruff format (check mode)
 make ci-fix         # auto-fix ruff lint + format issues
 make ci-fix-unsafe  # auto-fix including unsafe ruff fixes
 ```
@@ -27,7 +27,7 @@ make ci-fix-unsafe  # auto-fix including unsafe ruff fixes
 Individual checks:
 
 ```bash
-uv run --dev mypy -p plugin
+uv run --dev ty check
 uv run --dev ruff check --diff .
 uv run --dev ruff format --diff .
 ```
@@ -59,7 +59,7 @@ plugin/
 - Python 3.14+ features are used (generics syntax `class Foo[T]`, `StrEnum`, `override`; no `from __future__ import annotations` needed — PEP 649 is default)
 - Pydantic v2 for API response validation (`model_validate_json`)
 - Ruff for linting (rules: E, F, W, I, UP, FURB, SIM) and formatting; line length 120
-- mypy with `strict_optional` and `check_untyped_defs`; type stubs in `typings/`
+- ty (unannotated function bodies are always checked); type stubs in `typings/`
 - Runtime dependencies are declared in both `pyproject.toml` (for dev) and `dependencies.json` (for Package Control's dependency system)
 
 ## Approach

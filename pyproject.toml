@@ -13,25 +13,27 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-  "mypy>=1.20",
   "ruff>=0.15",
+  "ty>=1.0.0",
   "types-requests",
 ]
 
 [tool.uv]
 default-groups = ["dev"]
 
-[tool.mypy]
-# ignore_missing_imports = False
-check_untyped_defs = true
-strict_optional = true
-mypy_path = 'typings:stubs'
-python_version = "3.14"
+[tool.ty.environment]
+python-version = "3.14"
+extra-paths = ["typings"]
 
-[[tool.mypy.overrides]]
-module = ["plugin.libs.*"]
-ignore_errors = true
-ignore_missing_imports = true
+[tool.ty.src]
+include = ["plugin"]
+exclude = ["plugin/libs"]
+
+[tool.ty.rules]
+# mypy parity: warn_unused_ignores, warn_redundant_casts
+unused-ignore-comment = "error"
+unused-type-ignore-comment = "error"
+redundant-cast = "error"
 
 [tool.pyright]
 include = ['./']
@@ -54,7 +56,6 @@ target-version = 'py314'
 exclude = [
   "*/libs/*",
   ".git",
-  ".mypy_cache",
   ".venv",
   ".venv-*",
   "branch-*",

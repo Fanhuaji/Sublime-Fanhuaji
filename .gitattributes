@@ -17,7 +17,6 @@ docs/ export-ignore
 Makefile export-ignore
 Makefile.* export-ignore
 mkdocs.yml export-ignore
-mypy.ini export-ignore
 py.typed export-ignore
 pyproject.toml export-ignore
 pyrightconfig.json export-ignore
